@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros – Afrika Seguridad</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Encabezado -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/img/logo.png" alt="Afrika Seguridad">
+        </div>
+
+        <!-- Menú -->
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="productos.html">Productos</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html" class="btn-whatsapp">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Nosotros</h1>
+        <p>Comprometidos con tu seguridad.</p>
+    </section>
+
+    <!-- Contenido -->
+    <section class="contenedor">
+
+        <h2>Quiénes somos</h2>
+        <p>
+            <!-- Texto editable -->
+            Afrika Seguridad es un emprendimiento dedicado a la instalación de sistemas de seguridad
+            electrónica: videovigilancia, alarmas, redes y soluciones a medida.
+        </p>
+
+        <h2>Misión</h2>
+        <p>Brindar seguridad real con tecnología confiable y atención profesional.</p>
+
+        <h2>Eslogan</h2>
+        <p><b>“Protección sin fronteras”</b></p>
+
+    </section>
+
+</body>
+
+</html>

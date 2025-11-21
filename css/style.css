@@ -1,0 +1,364 @@
+/* ===========================
+   Archivo: css/style.css
+   Propósito: estilos globales para todas las páginas del sitio
+   Instrucciones: Guardar como css/style.css y ya está enlazado en los HTML
+   =========================== */
+
+
+/* ---------------------------
+   Reset / estilo base del body
+   --------------------------- */
+html, body {
+    /* Asegura que la página ocupe toda la pantalla */
+    height: 100%;
+    margin: 0;              /* Quita el margen por defecto del navegador */
+    padding: 0;             /* Quita el padding por defecto */
+    box-sizing: border-box; /* Hace que ancho/alto incluyan padding y borde */
+}
+
+/* box-sizing para todos los elementos: facilita el control de tamaños */
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+/* Estilo base de tipografía y color en todo el sitio */
+body {
+    font-family: Arial, Helvetica, sans-serif; /* Fuente principal */
+    font-size: 16px;           /* Tamaño base de letra */
+    line-height: 1.5;          /* Altura de línea para mejor lectura */
+    color: #222;               /* Color de texto principal (oscuro) */
+    background-color: #f4f4f4; /* Color de fondo suave */
+    -webkit-font-smoothing: antialiased; /* Mejora el rendering en algunos navegadores */
+}
+
+/* Enlaces: quitar subrayado y dejarlos visualmente claros */
+a {
+    color: inherit;           /* Por defecto heredan el color del texto */
+    text-decoration: none;    /* Quitar subrayado */
+}
+
+/* ---------------------------
+   Encabezado (header)
+   --------------------------- */
+.header {
+    display: flex;               /* Usa flexbox para alinear logo y menú */
+    justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+    align-items: center;         /* Centra verticalmente los items */
+    padding: 15px 25px;          /* Espaciado interno */
+    background-color: #0a0a0a;   /* Fondo oscuro para el header */
+    color: #fff;                 /* Texto blanco dentro del header */
+    position: sticky;            /* El header se pega al top al scrollear */
+    top: 0;
+    z-index: 1000;               /* Para que quede por encima de otros elementos */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); /* Sombra sutil */
+}
+
+/* Contenedor del logo: ayuda a controlar tamaño de la imagen */
+.header .logo img {
+    height: 48px;               /* Altura del logo (ajustable) */
+    width: auto;                /* Mantiene proporción */
+    display: block;             /* Evita gap abajo en imágenes inline */
+}
+
+/* ---------------------------
+   Menú de navegación
+   --------------------------- */
+.menu {
+    display: flex;              /* Links alineados horizontalmente */
+    gap: 16px;                  /* Espacio entre los links */
+    align-items: center;        /* Centrar verticalmente */
+}
+
+/* Estilo de cada link del menú */
+.menu a {
+    color: #ffffff;             /* Color de texto en header */
+    font-size: 15px;            /* Tamaño de letra de los links */
+    padding: 8px 10px;          /* Espacio clickeable alrededor del link */
+    border-radius: 6px;         /* Borde suave */
+    transition: background .18s, transform .12s; /* Animación suave */
+}
+
+/* Hover del link: cuando pasás el mouse por encima */
+.menu a:hover {
+    background: rgba(255,255,255,0.06); /* Fondo leve en hover */
+    transform: translateY(-1px);        /* Pequeño levantamiento */
+}
+
+/* Botón destacado del menú (ej. Contacto / WhatsApp) */
+.menu .btn-whatsapp {
+    background: #25D366;        /* Verde WhatsApp */
+    color: white;
+    padding: 8px 14px;
+    font-weight: 600;
+}
+
+/* ---------------------------
+   Hero / sección principal
+   --------------------------- */
+.hero {
+    padding: 80px 20px;         /* Espaciado grande para el hero */
+    text-align: center;         /* Centrar texto */
+    background-color: #212121;  /* Fondo oscuro (contrasta con header) */
+    color: white;               /* Texto en blanco sobre oscuro */
+}
+
+/* Título principal del hero */
+.hero h1 {
+    margin: 0;
+    font-size: 36px;            /* Título grande */
+    letter-spacing: 0.5px;
+}
+
+/* Descripción debajo del título */
+.hero p {
+    margin: 12px 0 20px 0;
+    font-size: 18px;
+    opacity: 0.92;              /* Ligero efecto de opacidad para suavizar */
+}
+
+/* Botón principal (ej. Solicitar presupuesto) */
+.btn-principal {
+    display: inline-block;
+    background: #1e90ff;        /* Azul principal */
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .12s, box-shadow .12s;
+}
+
+/* Hover del botón principal */
+.btn-principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(30,144,255,0.18);
+}
+
+/* ---------------------------
+   Contenedor principal de contenido
+   --------------------------- */
+.contenedor {
+    max-width: 1100px;          /* Ancho máximo para lectura cómoda */
+    margin: 36px auto;          /* Centrar y separación arriba/abajo */
+    padding: 0 20px;            /* Espacio lateral en pantallas pequeñas */
+    background: white;          /* Fondo blanco para el contenido */
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Encabezados de sección (h2 dentro de .contenedor) */
+.contenedor h2 {
+    padding: 22px 0 6px 0;
+    margin: 0;
+    font-size: 22px;
+    color: #111;
+    text-align: left;
+}
+
+/* Párrafos dentro de contenedor con separación */
+.contenedor p {
+    padding: 0 0 20px 0;
+    margin: 0;
+    color: #333;
+}
+
+/* ---------------------------
+   Tarjetas (cards) de servicios
+   --------------------------- */
+.cards {
+    display: grid;              /* Grid para organizar tarjetas automáticamente */
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas por defecto */
+    gap: 18px;                  /* Espacio entre tarjetas */
+    padding: 20px;
+}
+
+/* Estilo individual de cada tarjeta */
+.card {
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    padding: 16px;
+    border-radius: 8px;
+    min-height: 120px;          /* Altura mínima para consistencia */
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    transition: transform .12s, box-shadow .12s;
+}
+
+/* Título dentro de la tarjeta */
+.card h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+/* Efecto al pasar el mouse por la tarjeta */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+/* ---------------------------
+   Listas simples (productos, etc.)
+   --------------------------- */
+.contenedor ul {
+    padding-left: 20px;
+    margin: 12px 0 24px 0;
+}
+
+/* ---------------------------
+   Galería / proyectos (puede reutilizar tarjetas)
+   --------------------------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas si hay espacio */
+    gap: 12px;
+    padding: 16px;
+}
+
+/* Si usás imágenes en carpeta assets/img, pon .gallery img { width:100% } */
+.gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+
+/* ---------------------------
+   Formulario de contacto
+   --------------------------- */
+form {
+    display: flex;
+    flex-direction: column;     /* Elementos del formulario en columna */
+    gap: 12px;                  /* Espacio vertical entre campos */
+    padding: 20px;
+}
+
+/* Inputs y textarea con estilo uniforme */
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;              /* Quita el borde azul por defecto en algunos navegadores */
+    transition: box-shadow .12s, border-color .12s;
+}
+
+/* Focus: cuando el usuario hace clic en el input */
+form input:focus,
+form textarea:focus {
+    border-color: #1e90ff;      /* Color azul para indicar foco */
+    box-shadow: 0 6px 18px rgba(30,144,255,0.08);
+}
+
+/* Textarea: altura ajustable por defecto */
+form textarea {
+    min-height: 120px;
+    resize: vertical;           /* Permite al usuario cambiar altura vertical */
+}
+
+/* Botón del formulario (puede reutilizar .btn-principal) */
+form button {
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* ---------------------------
+   Utilidades y pequeños estilos
+   --------------------------- */
+.small {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Separador simple */
+.hr {
+    height: 1px;
+    background: #ececec;
+    margin: 14px 0;
+    border-radius: 4px;
+}
+
+/* ---------------------------
+   Responsive: móviles y tablets
+   --------------------------- */
+
+/* Móviles: pantallas pequeñas (menos de 760px) */
+@media (max-width: 760px) {
+
+    /* Header: reducimos paddings y logo */
+    .header {
+        padding: 10px 14px;
+    }
+    .header .logo img {
+        height: 40px;
+    }
+
+    /* Menú: convertimos a columna si falta espacio (simple) */
+    .menu {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    /* Hero: reducimos tamaño de texto */
+    .hero {
+        padding: 56px 18px;
+    }
+    .hero h1 {
+        font-size: 26px;
+    }
+    .hero p {
+        font-size: 15px;
+    }
+
+    /* Cards pasan a 1 sola columna en móviles para que se lean bien */
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    /* Gallery a 1 o 2 columnas según espacio */
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Contenedor pierde sombra y radios para ocupar mejor el ancho */
+    .contenedor {
+        margin: 16px 12px;
+        border-radius: 8px;
+        padding: 8px;
+    }
+}
+
+/* Tablets / pantallas medianas */
+@media (min-width: 761px) and (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en tablets */
+    }
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Escritorio amplio */
+@media (min-width: 1200px) {
+    .hero h1 {
+        font-size: 44px;
+    }
+    .cards {
+        grid-template-columns: repeat(3, 1fr); /* Más columnas si alcanza el ancho */
+    }
+    .gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ---------------------------
+   Notas finales (no tocar si no entendés)
+   ---------------------------
+   - Si querés cambiar colores, buscá las propiedades background-color / color
+     y reemplazá con el color que te guste.
+   - Para ajustar el logo, cambia .header .logo img { height: ... }
+   - Si querés animaciones más avanzadas después, puedo agregarte librerías o
+     pequeñas transiciones con JavaScript.
+*/

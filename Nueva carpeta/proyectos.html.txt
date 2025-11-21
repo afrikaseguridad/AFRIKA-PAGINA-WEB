@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos – Afrika Seguridad</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Encabezado con menú -->
+    <header class="header">
+        <div class="logo">
+            <img src="assets/img/logo.png" alt="Afrika Seguridad">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="productos.html">Productos</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html" class="btn-whatsapp">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Proyectos realizados</h1>
+        <p>Instalaciones profesionales para clientes reales.</p>
+    </section>
+
+    <!-- Contenido -->
+    <section class="contenedor">
+        <h2>Galería</h2>
+
+        <!-- Acá vas a poner fotos reales más adelante -->
+        <p>Agregá imágenes de tus trabajos en esta sección:</p>
+
+        <ul>
+            <li>Cámaras instaladas en domicilios</li>
+            <li>Instalación de DVR y cableado</li>
+            <li>Cajas estancas de PVC</li>
+            <li>Trabajos comerciales e industriales</li>
+        </ul>
+    </section>
+
+</body>
+
+</html>
